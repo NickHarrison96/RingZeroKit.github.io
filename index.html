@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RingZeroKit — Free Android Security Research Toolkit</title>
+  <meta name="description" content="RingZeroKit is a free, open, read-only Android security research toolkit for authorized testing: device diagnostics, ADB reference, evidence hashing, and a responsible-disclosure checklist.">
+  <meta name="author" content="Nick Harrison">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#05070d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RingZeroKit — Free Android Security Research Toolkit">
+  <meta property="og:description" content="Free, read-only Android security research toolkit for devices you own or have written permission to test.">
+  <meta property="og:site_name" content="RingZeroKit">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RingZeroKit — Free Android Security Research Toolkit">
+  <meta name="twitter:description" content="Read-only Android diagnostics, ADB reference, evidence hashing, and a responsible-disclosure checklist.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M32 10l18 7v13c0 11-7 19-18 24-11-5-18-13-18-24V17z' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="RingZeroKit home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0c101a"/>
+          <path d="M32 10l18 7v13c0 11-7 19-18 24-11-5-18-13-18-24V17z" fill="none" stroke="#00f0ff" stroke-width="3"/>
+          <path d="M24 31l6 6 11-12" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">RingZeroKit</span>
+          <span class="brand-sub">Android Security Research Toolkit</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#reference">ADB Reference</a>
+        <a href="#shortcuts">Settings</a>
+        <a href="#hasher">Hasher</a>
+        <a href="#ethics">Ethics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow">Free · Open · Read-only · Educational</p>
+        <h1>Android security research,<br><span class="grad">on devices you are authorized to test.</span></h1>
+        <p class="lead">
+          RingZeroKit is a lightweight, dependency-free companion for documenting Android device state during
+          lawful security research, QA, and repair. It provides a read-only diagnostics panel, a practical ADB
+          reference, an offline SHA-256 evidence hasher, and a responsible-disclosure checklist.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#diagnostics">Open diagnostics</a>
+          <a class="button ghost" href="#ethics">Read the authorized-use scope</a>
+        </div>
+        <ul class="pill-row" aria-label="Highlights">
+          <li>No tracking or analytics</li>
+          <li>No account required</li>
+          <li>No harmful binaries</li>
+          <li>Works as a static site</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="notice legal" aria-labelledby="legal-title">
+        <div class="notice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h2 id="legal-title">Legal &amp; authorized use only</h2>
+          <p>
+            Use RingZeroKit only on devices you own or have explicit, documented permission to test. It is
+            designed for education, defensive research, device inventory, and repair diagnostics. It does not
+            circumvent authentication, locks, or account protections, and it must not be used to access devices or
+            data without authorization. You are responsible for complying with applicable laws, contracts, and
+            terms of service.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section class="section" id="diagnostics">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Local companion</p>
+          <h2>Read-only device diagnostics</h2>
+          <p>
+            The public site is static, so it cannot talk to a USB device by itself. Run the included local
+            companion (<code>python serve.py</code>) on the computer connected to your authorized device. The
+            companion binds only to <code>127.0.0.1</code> and runs a short, fixed allowlist of read-only ADB
+            queries — there is no arbitrary shell endpoint.
+          </p>
+        </div>
+
+        <div class="status-row">
+          <div class="status-chip" id="server-status" role="status" aria-live="polite">
+            <span class="dot" aria-hidden="true"></span>
+            <span>Checking for local companion server…</span>
+          </div>
+          <button type="button" class="button small ghost" id="refresh-status">Refresh status</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-toolbar" role="group" aria-label="Diagnostic queries">
+            <button type="button" class="query-btn" data-endpoint="/api/device/summary">Device summary</button>
+            <button type="button" class="query-btn" data-endpoint="/api/device/kernel">Kernel &amp; platform</button>
+            <button type="button" class="query-btn" data-endpoint="/api/device/properties">System properties</button>
+            <button type="button" class="query-btn" data-endpoint="/api/device/packages">Third-party packages</button>
+            <button type="button" class="query-btn" data-endpoint="/api/device/logcat">Recent logcat</button>
+          </div>
+          <pre class="output" id="diagnostics-output" tabindex="0" aria-live="polite">No query run yet. Connect an authorized device with USB debugging enabled, start the local companion, then choose a query above.</pre>
+        </div>
+
+        <details class="details-card">
+          <summary>Run the local companion</summary>
+          <ol>
+            <li>Install <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener noreferrer" target="_blank">Android SDK Platform Tools</a> and make sure <code>adb</code> is on your <code>PATH</code> (or set <code>ADB_PATH</code>).</li>
+            <li>In this folder, run <code>python serve.py</code> (or <code>start.bat</code> on Windows).</li>
+            <li>Open <code>http://127.0.0.1:8080/</code> and keep the companion window open while you work.</li>
+            <li>Enable USB debugging only on a device you own or are authorized to test, then accept the RSA prompt on the device.</li>
+          </ol>
+          <p class="muted">The diagnostics are read-only. Logcat and property dumps can contain personal data — review and redact before sharing any capture.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section alt" id="reference">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Field reference</p>
+          <h2>Read-only ADB command cheat sheet</h2>
+          <p>
+            Start with read-only commands during authorized testing. Document the build, capture a baseline,
+            and avoid commands that erase data or change partitions, accounts, or locks unless they are explicitly
+            in scope and approved.
+          </p>
+        </div>
+
+        <div class="grid two">
+          <article class="code-card">
+            <div class="card-head">
+              <h3>Identify the device</h3>
+              <button type="button" class="copy-btn" data-copy="#code-identify">Copy</button>
+            </div>
+            <pre><code id="code-identify">adb devices -l
+adb shell getprop ro.product.manufacturer
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.sdk
+adb shell getprop ro.build.fingerprint
+adb shell getprop ro.build.version.security_patch
+adb shell getprop ro.boot.verifiedbootstate
+adb shell getprop ro.boot.flash.locked
+adb shell getprop ro.secure
+adb shell getprop ro.debuggable
+adb shell getenforce</code></pre>
+          </article>
+
+          <article class="code-card">
+            <div class="card-head">
+              <h3>Capture evidence</h3>
+              <button type="button" class="copy-btn" data-copy="#code-evidence">Copy</button>
+            </div>
+            <pre><code id="code-evidence">adb shell dumpsys battery
+adb logcat -d -t 200
+adb shell pm list packages -3
+adb shell dumpsys package com.example.app
+adb bugreport ./bugreport.zip
+sha256sum bugreport.zip</code></pre>
+            <p class="card-note">Bug reports and logcat can include identifiers, account names, or location data. Handle them as sensitive evidence.</p>
+          </article>
+
+          <article class="code-card">
+            <div class="card-head">
+              <h3>Prepare an owned test device</h3>
+              <button type="button" class="copy-btn" data-copy="#code-prepare">Copy</button>
+            </div>
+            <pre><code id="code-prepare"># On the device:
+# Settings > About phone > tap Build number 7 times
+# Settings > System > Developer options > USB debugging
+#
+# Then from the workstation:
+adb devices -l
+adb shell getprop ro.build.fingerprint</code></pre>
+          </article>
+
+          <article class="code-card">
+            <div class="card-head">
+              <h3>Record hashes on Windows</h3>
+              <button type="button" class="copy-btn" data-copy="#code-hash">Copy</button>
+            </div>
+            <pre><code id="code-hash">Get-FileHash .\bugreport.zip -Algorithm SHA256
+Get-FileHash .\screenshot.png -Algorithm SHA256
+certutil -hashfile .\capture.log SHA256</code></pre>
+            <p class="card-note">Record the timestamp, device build, and the exact command output alongside each hash.</p>
+          </article>
+        </div>
+
+        <div class="table-card">
+          <h3>Boot-state property meanings</h3>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Property</th><th scope="col">Common values</th><th scope="col">What it means</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>ro.boot.verifiedbootstate</code></td><td><code>green</code> / <code>yellow</code> / <code>orange</code> / <code>red</code></td><td>Verified boot state reported by the bootloader.</td></tr>
+                <tr><td><code>ro.boot.flash.locked</code></td><td><code>1</code> / <code>0</code></td><td>Whether the bootloader reports the flash lock as locked.</td></tr>
+                <tr><td><code>ro.secure</code></td><td><code>1</code> / <code>0</code></td><td>Whether adbd runs in secure mode on a production build.</td></tr>
+                <tr><td><code>ro.debuggable</code></td><td><code>0</code> / <code>1</code></td><td>Whether the build is marked debuggable (normally 0 on retail builds).</td></tr>
+                <tr><td><code>getenforce</code></td><td><code>Enforcing</code> / <code>Permissive</code></td><td>Current SELinux enforcement mode.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="shortcuts">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Convenience links</p>
+          <h2>Standard Android settings shortcuts</h2>
+          <p>
+            These links use ordinary public Android settings intents. They only open standard settings screens;
+            they do not circumvent authentication or alter security settings. Intent links generally work in
+            Chrome on Android when tapped directly from the page.
+          </p>
+        </div>
+
+        <div class="shortcut-grid">
+          <a class="shortcut" href="intent:#Intent;action=android.settings.SETTINGS;end">Settings</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.DEVICE_INFO_SETTINGS;end">About phone</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.APPLICATION_DEVELOPMENT_SETTINGS;end">Developer options</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.SECURITY_SETTINGS;end">Security</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.PRIVACY_SETTINGS;end">Privacy</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.APPLICATION_SETTINGS;end">Apps</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.BATTERY_SAVER_SETTINGS;end">Battery</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;end">Wi-Fi</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.BLUETOOTH_SETTINGS;end">Bluetooth</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.VPN_SETTINGS;end">VPN</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.DISPLAY_SETTINGS;end">Display</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.NOTIFICATION_SETTINGS;end">Notifications</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.ACCESSIBILITY_SETTINGS;end">Accessibility</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.SYNC_SETTINGS;end">Accounts &amp; sync</a>
+          <a class="shortcut" href="intent:#Intent;action=android.settings.LOCATION_SOURCE_SETTINGS;end">Location</a>
+        </div>
+
+        <div class="code-card compact">
+          <div class="card-head">
+            <h3>Intent URI pattern</h3>
+            <button type="button" class="copy-btn" data-copy="#code-intent">Copy</button>
+          </div>
+          <pre><code id="code-intent">intent:#Intent;action=android.settings.SECURITY_SETTINGS;end</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="hasher">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Offline utility</p>
+          <h2>SHA-256 evidence hasher</h2>
+          <p>
+            Compute a SHA-256 digest of a local file directly in your browser. The file is read with the Web
+            Crypto API and never uploaded anywhere. Record the digest with the file name, capture time, and
+            device build for a simple integrity log.
+          </p>
+        </div>
+
+        <div class="panel hasher-panel">
+          <label class="file-label" for="hash-file">Choose a local evidence file</label>
+          <input type="file" id="hash-file">
+          <div class="hash-result" id="hash-output" aria-live="polite">
+            <p class="muted">No file selected. Nothing is uploaded.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ethics">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Method</p>
+          <h2>Authorization &amp; responsible disclosure</h2>
+          <p>
+            Good security research is documented, proportionate, and authorized. Use this short checklist before
+            connecting a device or sharing findings.
+          </p>
+        </div>
+
+        <div class="grid four">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Scope &amp; permission</h3>
+            <p>Confirm ownership or written authorization. Define the device list, time window, and what you may inspect before you begin.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Minimize impact</h3>
+            <p>Prefer read-only checks. Do not exfiltrate personal data, modify accounts, disable protections, or test devices outside scope.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Document clearly</h3>
+            <p>Record the build fingerprint, date, exact commands, outputs, hashes, and screenshots. Redact identifiers before publishing.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Report &amp; restore</h3>
+            <p>Share findings privately with the affected vendor or owner, allow a reasonable fix window, then restore the device to its prior state.</p>
+          </article>
+        </div>
+
+        <div class="notice subtle">
+          <strong>What this toolkit is not:</strong> it is not a lock, account, or authentication circumvention tool; it
+          does not bundle modified apps, signing keys, or third-party binaries; and it does not provide
+          instructions for accessing devices without authorization.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>RingZeroKit</strong> — free Android security research toolkit by Nick Harrison.</p>
+      <p class="muted">Educational and authorized use only. No tracking, no external scripts, no bundled binaries.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

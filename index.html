@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RingZeroKit — Free Android Security Research Toolkit</title>
-  <meta name="description" content="RingZeroKit is a free, open, read-only Android security research toolkit for authorized testing: device diagnostics, ADB reference, evidence hashing, and a responsible-disclosure checklist.">
+  <title>Hardware Lab — Test Your Device Locally &amp; Safely</title>
+  <meta name="description" content="The Hardware Lab's RingZeroKit: a free, open, read-only Android diagnostics toolkit for testing your own device locally and safely — device diagnostics, ADB reference, evidence hashing, and a responsible-disclosure checklist.">
   <meta name="author" content="Nick Harrison">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#05070d">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="RingZeroKit — Free Android Security Research Toolkit">
+  <meta property="og:title" content="Hardware Lab — Test Your Device Locally &amp; Safely">
   <meta property="og:description" content="Free, read-only Android security research toolkit for devices you own or have written permission to test.">
-  <meta property="og:site_name" content="RingZeroKit">
+  <meta property="og:site_name" content="Nick Harrison">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="RingZeroKit — Free Android Security Research Toolkit">
+  <meta name="twitter:title" content="Hardware Lab — Test Your Device Locally &amp; Safely">
   <meta name="twitter:description" content="Read-only Android diagnostics, ADB reference, evidence hashing, and a responsible-disclosure checklist.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cpath d='M32 10l18 7v13c0 11-7 19-18 24-11-5-18-13-18-24V17z' fill='none' stroke='%2300f0ff' stroke-width='3'/%3E%3Cpath d='M24 31l6 6 11-12' fill='none' stroke='%2338bdf8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -23,24 +26,21 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="RingZeroKit home">
-        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#0c101a"/>
-          <path d="M32 10l18 7v13c0 11-7 19-18 24-11-5-18-13-18-24V17z" fill="none" stroke="#00f0ff" stroke-width="3"/>
-          <path d="M24 31l6 6 11-12" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+      <a class="brand" href="https://nickharrison96.github.io/" aria-label="Back to Nick Harrison">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
         <span class="brand-text">
-          <span class="brand-name">RingZeroKit</span>
-          <span class="brand-sub">Android Security Research Toolkit</span>
+          <span class="brand-name">NICK HARRISON</span>
+          <span class="brand-sub">HARDWARE LAB · TEST YOUR DEVICE LOCALLY</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Module">
         <a href="#diagnostics">Diagnostics</a>
         <a href="#reference">ADB Reference</a>
         <a href="#shortcuts">Settings</a>
         <a href="#hasher">Hasher</a>
         <a href="#ethics">Ethics</a>
+        <a href="https://nickharrison96.github.io/">← Main site</a>
       </nav>
     </div>
   </header>
@@ -48,12 +48,12 @@
   <main id="main">
     <section class="hero" id="top">
       <div class="wrap">
-        <p class="eyebrow">Free · Open · Read-only · Educational</p>
-        <h1>Android security research,<br><span class="grad">on devices you are authorized to test.</span></h1>
+        <p class="eyebrow">Test your device · locally · safely</p>
+        <h1>Test your device,<br><span class="grad">locally and safely.</span></h1>
         <p class="lead">
-          RingZeroKit is a lightweight, dependency-free companion for documenting Android device state during
-          lawful security research, QA, and repair. It provides a read-only diagnostics panel, a practical ADB
-          reference, an offline SHA-256 evidence hasher, and a responsible-disclosure checklist.
+          RingZeroKit is the Hardware Lab's lightweight, dependency-free companion for testing your device locally
+          and safely. It provides a read-only diagnostics panel, a practical ADB reference, an offline SHA-256
+          evidence hasher, and a responsible-disclosure checklist.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#diagnostics">Open diagnostics</a>
@@ -330,8 +330,11 @@ certutil -hashfile .\capture.log SHA256</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><strong>RingZeroKit</strong> — free Android security research toolkit by Nick Harrison.</p>
-      <p class="muted">Educational and authorized use only. No tracking, no external scripts, no bundled binaries.</p>
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span><strong>Nick Harrison</strong> · <a href="https://nickharrison96.github.io/">nickharrison96.github.io</a></span>
+      </div>
+      <p class="muted">Hardware Lab · RingZeroKit — test your device locally &amp; safely. Educational and authorized use only. No tracking, no external scripts.</p>
     </div>
   </footer>
 

@@ -4,7 +4,7 @@
 
 RingZeroKit is a small, dependency-free web toolkit for documenting Android device state during lawful security research, QA, repair, and learning. The public site is a static page; an optional local Python companion adds read-only ADB diagnostics for a device you own or have written permission to test.
 
-Live site: <https://ringzerokit.github.io/> (or the GitHub Pages URL for this repository).
+Live site: <https://nickharrison96.github.io/RingZeroKit.github.io/> (a "Hardware Lab" module of the Nick Harrison site).
 
 ## Legal and authorized use
 
